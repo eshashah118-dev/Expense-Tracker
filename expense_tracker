@@ -1,0 +1,63 @@
+import json
+import os
+from datetime import datetime
+from collections import defaultdict
+
+class Expense:
+    def __init__(self, amount, category, date_str):
+        self.amount = amount
+        self.category = category
+        self.date = datetime.strptime(date_str, "%Y-%m-%d")
+
+    def to_dict(self):
+        return {
+            "amount": self.amount,
+            "category": self.category,
+            "date": self.date.strftime("%Y-%m-%d")
+        }
+
+    @staticmethod
+    def from_dict(data):
+        return Expense(data["amount"], data["category"], data["date"])
+
+
+class ExpenseTracker:
+    def __init__(self):
+        self.expenses = []
+        self.filename = "expenses.json"
+        self.load_expenses()
+
+    def add_expense(self):
+        try:
+            amount = float(input("Enter amount: $"))
+            category = input("Enter category (food, rent, etc.): ").strip()
+            date_str = input("Enter date (YYYY-MM-DD): ").strip()
+            expense = Expense(amount, category, date_str)
+            self.expenses.append(expense)
+            self.save_expenses()
+            print("Expense added.\n")
+        except ValueError:
+            print("Invalid input. Try again.")
+
+    def view_expenses(self):
+        if not self.expenses:
+            print("No expenses logged yet.")
+            return
+        print("\n--- All Expenses ---")
+        for e in self.expenses:
+            print(f"{e.date.strftime('%Y-%m-%d')} | ${e.amount:.2f} | {e.category}")
+        print()
+
+    def monthly_summary(self):
+        year = input("Enter year (YYYY): ")
+        month = input("Enter month (MM): ")
+        summary = defaultdict(float)
+
+        for e in self.expenses:
+            if e.date.strftime("%Y") == year and e.date.strftime("%m") == month:
+                summary[e.category] += e.amount
+
+        print(f"\n--- Summary for {year}-{month} ---")
+        for cat, amt in summary.items():
+            print(f"{cat}: ${amt:.2f}")
+        if
