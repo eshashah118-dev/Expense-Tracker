@@ -1,4 +1,4 @@
-# Expense Tracker 🧾
+# Expense Tracker 
 
 A simple command-line expense tracker built in Python.  
 This tool allows users to log expenses, categorize them, and generate monthly spending summaries.
@@ -11,7 +11,7 @@ This tool allows users to log expenses, categorize them, and generate monthly sp
 
 ## How to Use
 
-### 💻 Run the program
+### Run the program
 Make sure you have Python 3 installed, then:
 
 ```bash
